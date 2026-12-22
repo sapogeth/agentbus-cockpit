@@ -1,21 +1,19 @@
-<div align="center">
+# AgentBus Cockpit · Contribution fork
+
+Browser UI for inspecting AgentBus sessions, turns, model calls and cost. The cockpit is maintained by [StaysUp](https://github.com/StaysUp/agentbus-cockpit). This fork documents the [proposed history fix](https://github.com/StaysUp/agentbus-cockpit/pull/140).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agentbus-logo-dark.svg">
-  <img alt="AgentBus" src="docs/assets/agentbus-logo-light.svg" width="360">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/visuals/workflow-mobile.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/visuals/workflow.png">
+  <source media="(max-width: 600px)" srcset="docs/visuals/workflow-mobile.gif">
+  <img src="docs/visuals/workflow.gif" alt="Receive a fresh turn, fetch older history, and merge the older page while keeping the latest turn and the correct continuation cursor." width="1200">
 </picture>
 
-**A free, self-hosted browser cockpit for [AgentBus](https://github.com/staysup/agentbus).**
+[Upstream quick start](https://github.com/StaysUp/agentbus#quickstart) · [Pagination PR](https://github.com/StaysUp/agentbus-cockpit/pull/140) · [Run locally](#work-on-the-cockpit)
 
-[![GitHub stars](https://img.shields.io/github/stars/staysup/agentbus-cockpit?style=flat)](https://github.com/staysup/agentbus-cockpit/stargazers)
-[![Latest release](https://img.shields.io/github/v/release/staysup/agentbus-cockpit)](https://github.com/staysup/agentbus-cockpit/releases)
-[![CI](https://github.com/StaysUp/agentbus-cockpit/actions/workflows/ci.yml/badge.svg)](https://github.com/StaysUp/agentbus-cockpit/actions/workflows/ci.yml)
+## Contribution scope
 
-[Quickstart](https://github.com/staysup/agentbus#quickstart) &nbsp;&bull;&nbsp; [Demo](#demo) &nbsp;&bull;&nbsp; [Releases](https://github.com/staysup/agentbus-cockpit/releases)
-
-</div>
-
-![AgentBus cockpit: a session, and one turn's model calls](docs/assets/cockpit-session.png)
+A refresh can deliver a new turn while an older page is still loading. The proposal checks the current head before publishing older history and preserves the previous continuation cursor when appropriate. The PR records implementation and test attribution to Codex and submission by Ilyas. The local check at PR head `cb2fb19` passed **1,361 tests** across upstream and regression coverage.
 
 It shows your agents' sessions, every turn, every model call and its cost. It uses only the public
 AgentBus API, so anything it shows, your own program can read too.
@@ -28,6 +26,8 @@ repository for that.
 This repository is for working on the cockpit itself, with its dev server.
 
 ## Demo
+
+![AgentBus cockpit: a session, and one turn's model calls](docs/assets/cockpit-session.png)
 
 [![AgentBus 0.5.9: Codex reviews Claude Code's change and finds a P1; every model call with its cost. Click to watch the 2-minute demo.](docs/assets/cockpit-059.png)](https://github.com/StaysUp/agentbus-cockpit/releases/tag/v0.5.9)
 
