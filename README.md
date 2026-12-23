@@ -1,6 +1,6 @@
 # AgentBus Cockpit · Contribution fork
 
-Browser UI for inspecting AgentBus sessions, turns, model calls and cost. The cockpit is maintained by [StaysUp](https://github.com/StaysUp/agentbus-cockpit). This fork documents the [proposed history fix](https://github.com/StaysUp/agentbus-cockpit/pull/140).
+Browser UI for inspecting AgentBus sessions, turns, model calls and cost. The cockpit is maintained by [StaysUp](https://github.com/StaysUp/agentbus-cockpit). This fork documents the [history fix merged upstream on December 23, 2026](https://github.com/StaysUp/agentbus-cockpit/pull/140).
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/visuals/workflow-mobile.png">
@@ -13,7 +13,7 @@ Browser UI for inspecting AgentBus sessions, turns, model calls and cost. The co
 
 ## Contribution scope
 
-A refresh can deliver a new turn while an older page is still loading. The proposal checks the current head before publishing older history and preserves the previous continuation cursor when appropriate. The PR records implementation and test attribution to Codex and submission by Ilyas. The local check at PR head `cb2fb19` passed **1,361 tests** across upstream and regression coverage.
+A refresh can deliver a new turn while an older page is still loading. The merged fix checks the current head before publishing older history and preserves the previous continuation cursor when appropriate. The PR records implementation and test attribution to Codex and submission by Ilyas. The local check at PR head `cb2fb19` passed **1,361 tests** across upstream and regression coverage.
 
 It shows your agents' sessions, every turn, every model call and its cost. It uses only the public
 AgentBus API, so anything it shows, your own program can read too.
